@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+.venv/
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+
+# Uploads
+uploads/
+
+# Environment
+.env
+
+# SQLite cache
+*.db-journal
+
+# Alembic cache
+migrations/__pycache__/

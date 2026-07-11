@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>📧 Mail Hesabı Ekle</h2>
+
+    <hr>
+
+    <form method="post" action="/accounts">
+
+        <div class="mb-3">
+            <label class="form-label">E-posta</label>
+            <input
+                type="email"
+                class="form-control"
+                name="email"
+                placeholder="duty22@gmail.com"
+                required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sağlayıcı</label>
+
+            <select
+                class="form-select"
+                name="provider">
+
+                <option value="Gmail">Gmail</option>
+                <option value="Yahoo">Yahoo</option>
+                <option value="Outlook">Outlook / Hotmail</option>
+                <option value="Diğer">Diğer</option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Şifre</label>
+
+            <input
+                type="password"
+                class="form-control"
+                name="password"
+                required>
+
+        </div>
+
+        <button class="btn btn-success">
+
+            💾 Kaydet
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
