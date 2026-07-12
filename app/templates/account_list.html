@@ -18,7 +18,7 @@
                 <th>E-posta</th>
                 <th>Sağlayıcı</th>
                 <th>Durum</th>
-                <th>İşlem</th>
+                <th>İşlemler</th>
             </tr>
         </thead>
 
@@ -43,6 +43,16 @@
                 </td>
 
                 <td>
+
+                    <form action="/accounts/{{ account.id }}/sync"
+                          method="post"
+                          style="display:inline;">
+
+                        <button class="btn btn-success btn-sm">
+                            📥 Senkronize Et
+                        </button>
+
+                    </form>
 
                     <a href="/accounts/delete/{{ account.id }}"
                        class="btn btn-danger btn-sm">

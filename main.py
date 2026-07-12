@@ -1,3 +1,4 @@
+from app.routes.messages import router as messages_router
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
@@ -20,3 +21,4 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 app.include_router(auth_router)
 app.include_router(dashboard_router)
 app.include_router(accounts_router)
+app.include_router(messages_router)

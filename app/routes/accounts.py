@@ -65,3 +65,25 @@ async def delete_account(account_id: int):
         url="/accounts/list",
         status_code=303
     )
+from app.services.imap_service import IMAPService
+from app.services.message_service import MessageService
+from app.services.account_service import AccountService
+@router.post("/accounts/{account_id}/sync")
+async def sync_account(account_id: int):
+
+    account = AccountService.get_by_id(account_id)
+
+    if not account:
+        return RedirectResponse("/accounts/list", status_code=303)
+
+    messages = IMAPService.sync_account(account)
+
+    MessageService.save_messages(
+        account.id,
+        messages
+    )
+
+    return RedirectResponse(
+        "/messages",
+        status_code=303
+    )
